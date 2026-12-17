@@ -1,9 +1,11 @@
-Dark Search — Netlify deployment folder
+Dark Search — GitHub + Netlify
 
-This project folder is prepared for Netlify. The .env file and node_modules are intentionally excluded.
+This project is prepared for Netlify Functions. The .env file and node_modules are intentionally excluded.
 
-1. In Netlify, choose Add new project > Deploy manually and upload this folder (or connect a Git repository containing it).
-2. In the new site's environment variables, add YOUTUBE_API_KEY and paste the key from your local .env file. Do not paste the key into chat or commit it to Git.
-3. Redeploy after saving the variable.
+1. Create a new GitHub repository (Private is recommended).
+2. Upload the contents of this folder to the repository root, including public/, netlify/, netlify.toml, package.json, package-lock.json, and server.js. Do not upload .env or node_modules.
+3. In Netlify, choose Add new project > Import an existing project > GitHub. Authorize Netlify to access the repository, select it, and deploy. The included netlify.toml sets the publish folder to public and the Functions folder to netlify/functions.
+4. In the Netlify site's environment variables, create YOUTUBE_API_KEY and paste the key from your local .env file. Do not put the key in GitHub or chat.
+5. Redeploy the site after setting the variable.
 
-The site uses a Netlify Function for the YouTube API. If a drag-and-drop deployment treats this as static files and does not build the function, deploy this folder through a Git repository or the Netlify CLI instead.
+After linking the repository, pushes to GitHub will trigger new Netlify deploys automatically.
